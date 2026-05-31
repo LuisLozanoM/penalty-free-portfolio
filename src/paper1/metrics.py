@@ -360,10 +360,10 @@ class BettingEvaluation:
     """Out-of-sample evaluation for a betting slate selection.
 
     ROI remains the core financial outcome metric, but it is not treated as a
-    standalone proxy for predictive quality. Following the betting references
-    in ``docs/references.md`` we also keep simple selection-level probability
-    diagnostics so the betting case study does not over-interpret profitable
-    samples as evidence of forecast superiority.
+    standalone proxy for predictive quality. Following Wunderlich and Memmert
+    (2020), we also keep simple selection-level probability diagnostics so the
+    betting case study does not over-interpret profitable samples as evidence
+    of forecast superiority.
     """
     method: str
     instance_id: str

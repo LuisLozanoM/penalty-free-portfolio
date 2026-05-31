@@ -5,14 +5,36 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "paper1"
 version = "0.1.0"
-description = "Research code for Paper 1: topology-aware sparsification for direct quantum-annealer portfolio optimization."
-readme = "docs/context.md"
+description = "Reproducibility code for 'A Penalty-Free Pipeline for Direct Quantum-Annealer Portfolio Optimization' (arXiv:2605.17628)."
+readme = "README.md"
 requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Luis Lozano", email = "lalozanom@tec.mx"},
+]
+keywords = [
+  "quantum annealing",
+  "portfolio optimization",
+  "QUBO",
+  "D-Wave",
+  "minor embedding",
+]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
 dependencies = [
   "numpy>=1.26",
   "pandas>=2.2",
   "scipy>=1.13",
 ]
+
+[project.urls]
+"Paper (arXiv)" = "https://arxiv.org/abs/2605.17628"
+"Author ORCID" = "https://orcid.org/0000-0001-7202-3437"
 
 [project.optional-dependencies]
 dev = [
