@@ -8,9 +8,8 @@ utilities, but builds the objective-only QUBO
 
 instead of the penalty-encoded exact-K QUBO.
 
-The output JSON is written next to this script. In this sandbox the repository
-root `results/` tree is not writable, so the artifact is placed under
-`manuscript/results/...` instead.
+The output JSON path is controlled by the ``--output-path`` argument and
+defaults to a path inside the repository's ``results/`` tree.
 """
 
 from __future__ import annotations
@@ -472,7 +471,7 @@ def _build_live_targets(
                 "num_active_qubits": target.solver_metadata.num_active_qubits,
                 "num_active_couplers": target.solver_metadata.num_active_couplers,
             }
-        except Exception as exc:  # pragma: no cover - exercised in this sandbox
+        except Exception as exc:  # pragma: no cover - exercised live, not in unit tests
             status[alias] = {
                 "requested_solver_name": solver_name,
                 "available": False,
@@ -782,12 +781,8 @@ def main() -> None:
         "generated_at": _utc_timestamp(),
         "project_root": str(ROOT),
         "output_path": str(args.output_path),
-        "requested_results_path": "results/real_data_full/penalty_free/penalty_free_results.json",
+        "default_results_path": "results/real_data_full/penalty_free/penalty_free_results.json",
         "actual_results_path": str(args.output_path),
-        "note": (
-            "This sandbox can only write inside manuscript/, so the artifact lives "
-            "under manuscript/results/... instead of the repository-root results/ tree."
-        ),
         "config": {
             "embedding_seeds": [int(value) for value in args.embedding_seeds],
             "embedding_tries": int(args.embedding_tries),

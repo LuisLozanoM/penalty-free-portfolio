@@ -10,19 +10,21 @@ Reproducibility repository for the paper
 ```
 src/paper1/      Python package — QUBO construction, sparsification,
                  D-Wave QPU interfaces, post-processing, metrics
-scripts/         Driver scripts for the experiments reported in the paper
-tests/           Unit and integration tests (pytest); live-QPU tests
-                 are gated by a marker and skipped without credentials
-configs/         Solver / experiment configuration files
+scripts/         Driver scripts for the offline grids and live-QPU
+                 experiments (see "Reproducing results" below)
+tests/           Pytest suite (offline + live-QPU markers); live-QPU
+                 tests are gated by a marker and skipped without
+                 credentials
 data/raw/        Public datasets used in the paper
                    - equities/   Kenneth French 49 industry daily portfolios
                    - betting/    football-data.co.uk pre-match 1X2 odds
 pyproject.toml   Package metadata and dependencies
-LICENSE          MIT
+LICENSE          MIT (covers the code in this repository only —
+                 see "Licensing" below for the datasets)
 ```
 
-The compiled manuscript and supplement, and the working planning notes,
-are intentionally not included; this repository is the code and data
+The compiled manuscript, supplement, and working planning notes are
+intentionally not tracked here; this repository is the code and data
 needed to reproduce the experimental results.
 
 ## Datasets
@@ -39,64 +41,84 @@ in-repo for reproducibility convenience.
 ## Quick start
 
 ```bash
-# Clone and install in editable mode
+# Clone and install in editable mode (with dev dependencies for pytest)
 git clone <repository URL>
 cd <repo>
 python -m venv .venv && source .venv/bin/activate
-pip install -e .
+pip install -e ".[dev]"
 
-# Run unit tests (offline, no QPU credentials needed)
+# Run the offline unit and integration tests
 pytest -m "not live_qpu"
 
-# Reproduce the offline preservation grid
-python scripts/run_e1_preservation.py
+# Run the offline sparsifier preservation sweep
+python scripts/offline_sparsify_sweep.py
 
-# Reproduce the offline embedding-frontier benchmark
-python scripts/run_e2_embedding_frontier.py
+# Run the offline embedding benchmark on the ideal Pegasus and Zephyr graphs
+python scripts/offline_embedding_benchmark.py
 ```
 
-Live-QPU experiments require D-Wave Leap credentials. Set them in a
-`dwave.conf` at the project root (this file is gitignored). The scripts
-expose a `--dry-run` flag for offline rehearsal:
+Live-QPU experiments require D-Wave Leap credentials in a `dwave.conf`
+at the project root (this file is gitignored). To install the optional
+D-Wave SDK extras:
 
 ```bash
-python scripts/run_live_penalty_free.py --dry-run
+pip install -e ".[qpu]"
 ```
-
-See `scripts/README.md` (if present) for the full list of driver
-scripts and their flags. The Methods section of the paper documents
-every solver setting that is not the D-Wave Ocean default.
 
 ## Reproducing specific results in the paper
 
-| Paper result | Driver script |
+| Paper result | Driver script(s) in `scripts/` |
 |---|---|
-| §4.1 chain-break scaling (penalized) | `scripts/run_e3_qpu_sampling.py` |
-| §4.2 sparsify-and-project ablation | `scripts/run_e3_postprocessing.py` |
-| §4.3 penalty-free pipeline (live QPU) | `scripts/run_live_penalty_free.py` |
-| §4.3 sanity-check OOS validation | `scripts/run_validation.py` |
-| §4.2 betting projector ablation | `scripts/run_betting_allones_ablation.py` |
+| §3 Methods — offline sparsifier preservation | `offline_sparsify_sweep.py`, `offline_real_data_experiments.py` |
+| §3 Methods — offline embedding benchmark | `offline_embedding_benchmark.py` |
+| §4.1 chain-break scaling on live QPU (penalized) | `run_n_scaling_experiments.py` |
+| §4.2 sparsify-and-project + projector ablation | `run_betting_qpu_and_equity_postprocessing.py`, `run_ablation.py` |
+| §4.3 penalty-free pipeline (live equities + betting) | `run_penalty_free_investigation.py`, `run_penalty_free_scaling.py`, `run_betting_large_scaling.py` |
+| §4.3 sanity-check OOS validation | `run_penalty_free_validation.py` |
+| Result-table export for plots | `export_plot_tables.py` |
+| Figure regeneration | `generate_figures.py` |
+| Solver / live-QPU smoke check | `offline_phase6_smoke.py`, `live_phase6_qpu_smoke.py` |
+| Bookkeeping (experiment log) | `generate_experiment_log.py` |
 
-(Script names may differ slightly depending on local layout; consult
-the `scripts/` directory directly.)
+Each script accepts standard `argparse` options; pass `--help` for the
+flag surface. The Methods section of the paper documents every solver
+setting that is not a D-Wave Ocean default.
+
+## Licensing
+
+The **code** in this repository is released under the
+[MIT License](LICENSE), Copyright © 2026 Luis Lozano.
+
+The **datasets** under `data/raw/` are third-party data redistributed
+in-repo for reproducibility convenience and remain subject to their
+upstream terms:
+
+- The Kenneth French 49-industry daily portfolios are provided by the
+  [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/);
+  consult that page for current attribution and usage terms.
+- The football pre-match 1X2 odds are aggregated by
+  [football-data.co.uk](https://www.football-data.co.uk/); consult that
+  site for current attribution and usage terms.
+
+Re-users should cite the upstream data providers in addition to the
+present repository when reusing the datasets.
 
 ## Citation
 
-If you use this code or data layout, please cite the paper:
+If you use this code, please cite the paper (preprint form, until the
+peer-reviewed version is published):
 
 ```bibtex
-@article{lozano2026penalty,
-  author  = {Lozano, Luis},
-  title   = {A Penalty-Free Pipeline for Direct Quantum-Annealer Portfolio Optimization},
-  journal = {Quantum Machine Intelligence},
-  year    = {2026},
-  note    = {Submitted; preprint arXiv:2605.17628}
+@misc{lozano2026penalty,
+  author       = {Lozano, Luis},
+  title        = {A Penalty-Free Pipeline for Direct Quantum-Annealer Portfolio Optimization},
+  year         = {2026},
+  eprint       = {2605.17628},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  note         = {Submitted to Quantum Machine Intelligence (Springer Nature)}
 }
 ```
-
-## License
-
-[MIT](LICENSE). Code authored by Luis Lozano.
 
 ## Contact
 
