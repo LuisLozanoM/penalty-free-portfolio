@@ -1,0 +1,34 @@
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+texput.log
+
+# Secrets & local config (never commit)
+.env
+dwave.conf
+
+# Manuscript artifacts (lives in qelly-papers/paper1/manuscript; not part of the
+# public reproducibility repository)
+manuscript/
+
+# Internal working notes (not for the public repository)
+docs/
+AGENTS.md
+EXECPLAN.md
+EXPERIMENT_LOG.md
+
+# Heavy processed / result outputs (regenerable from raw data + code).
+# Keep the directory structure but exclude the contents.
+data/processed/**
+!data/processed/.gitkeep
+
+results/**
+!results/.gitkeep
